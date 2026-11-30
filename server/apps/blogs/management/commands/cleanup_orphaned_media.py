@@ -25,14 +25,54 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         """Expose finite budgets and explicit maintenance acknowledgement."""
-        parser.add_argument('--delete', action='store_true')
-        parser.add_argument('--writers-quiesced', action='store_true')
-        parser.add_argument('--min-age-hours', type=int, default=168)
-        parser.add_argument('--batch-size', type=int, default=100)
-        parser.add_argument('--max-scan', type=int, default=10000)
-        parser.add_argument('--max-delete', type=int, default=100)
-        parser.add_argument('--max-row-report', type=int, default=1000)
-        parser.add_argument('--prefix', action='append', default=[])
+        parser.add_argument(
+            '--delete',
+            action='store_true',
+            help='Delete unreferenced objects instead of reporting them; needs --writers-quiesced',
+        )
+        parser.add_argument(
+            '--writers-quiesced',
+            action='store_true',
+            help='Confirm that all writers are stopped. Takes no lock; see docs/deploy-fly.md.',
+        )
+        parser.add_argument(
+            '--min-age-hours',
+            type=int,
+            default=168,
+            help='Skip objects modified within this many hours (default and minimum: 168).',
+        )
+        parser.add_argument(
+            '--batch-size',
+            type=int,
+            default=100,
+            help='Storage entries per inventory batch, 1-1000 (default: 100).',
+        )
+        parser.add_argument(
+            '--max-scan',
+            type=int,
+            default=10000,
+            help='Stop after this many storage entries and mark the report incomplete '
+            '(default: 10000).',
+        )
+        parser.add_argument(
+            '--max-delete',
+            type=int,
+            default=100,
+            help='Stop after this many deletion attempts, 1-1000 (default: 100).',
+        )
+        parser.add_argument(
+            '--max-row-report',
+            type=int,
+            default=1000,
+            help='Report at most this many unattached Media rows (default: 1000).',
+        )
+        parser.add_argument(
+            '--prefix',
+            action='append',
+            default=[],
+            help='Limit the scan to an audited prefix such as post/audio/42/ or post/123/media/. '
+            'Repeatable (default: post/).',
+        )
 
     def handle(self, *args, **options):
         """Write JSON lines for each decision and a final, explicitly partial summary."""

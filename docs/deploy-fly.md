@@ -195,8 +195,8 @@ ambiguous reference mappings refuse the run. Local references also protect files
 they alias by case, Unicode normalization or hard link (compared by file identity
 and by case-folded, normalized spelling, which deliberately over-protects on
 case-sensitive filesystems). R2 references protect both the storage-relative key
-and the raw value read as a bucket-root key, as the streaming endpoint does. Unknown, naive or future mtimes and
-unknown sizes preserve the object.
+and the raw value read as a bucket-root key, as the streaming endpoint does.
+Unknown, naive or future mtimes and unknown sizes preserve the object.
 
 Reaching any cap marks `incomplete=true`, even if it happens to coincide with the
 end of inventory. A partial report does not establish that there are no orphans.
